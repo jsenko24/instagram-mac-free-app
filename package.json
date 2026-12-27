@@ -1,0 +1,19 @@
+{
+  "name": "instagram-mac-free-app",
+  "productName": "Instagram",
+  "version": "1.0.0",
+  "description": "Unofficial open source Mac app for Instagram with multiple accounts",
+  "author": "jsenko24",
+  "license": "MIT",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "test": "for f in main.js preload.js bar.js bar-preload.js; do node --check $f || exit 1; done",
+    "icon": "electron scripts/icon.js",
+    "build": "sh scripts/build.sh"
+  },
+  "devDependencies": {
+    "@electron/packager": "^20.3.1",
+    "electron": "45.8.2"
+  }
+}

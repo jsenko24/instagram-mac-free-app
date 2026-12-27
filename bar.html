@@ -1,0 +1,14 @@
+<!doctype html>
+<html lang="pl"><head><meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'unsafe-inline'; script-src 'self'">
+<title>Instagram</title>
+<style>
+  body{margin:0;height:38px;overflow:hidden;background:#000;color:#8e8e96;font:12px -apple-system,sans-serif;display:flex;justify-content:flex-end;align-items:center;padding-right:10px;-webkit-app-region:drag;user-select:none}
+  button,input{-webkit-app-region:no-drag;font:inherit;border-radius:8px;height:26px}
+  button{border:0;background:transparent;color:inherit;padding:0 10px;cursor:pointer;display:flex;align-items:center;gap:6px}
+  button:hover{background:#1c1c22;color:#fff}
+  input{width:170px;border:1px solid #5b3fd6;background:#1c1c22;color:#fff;padding:0 8px}
+  #dot{width:7px;height:7px;border-radius:50%;background:#ff3040}
+  [hidden]{display:none!important}
+</style></head>
+<body><button id="pill" title="Przełącz konto (⌘1–⌘9)"><span id="dot" hidden></span><span id="name"></span><span>▾</span></button><input id="edit" maxlength="24" hidden><script src="bar.js"></script></body></html>

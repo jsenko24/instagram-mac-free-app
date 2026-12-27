@@ -1,0 +1,31 @@
+name: release
+on:
+  push:
+    tags: ['v*']
+permissions:
+  contents: write
+  id-token: write
+  attestations: write
+jobs:
+  dmg:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - run: npm ci
+      - run: npm test
+      - run: ARCH=universal sh scripts/build.sh
+      - name: Make dmg
+        run: |
+          mkdir stage
+          ditto "dist/Instagram Mac Free App-darwin-universal/Instagram Mac Free App.app" "stage/Instagram Mac Free App.app"
+          ln -s /Applications stage/Applications
+          hdiutil create -volname "Instagram Mac Free App" -srcfolder stage -ov -format UDZO Instagram-Mac-Free-App.dmg
+      - uses: actions/attest-build-provenance@v2
+        with:
+          subject-path: Instagram-Mac-Free-App.dmg
+      - run: gh release create "$GITHUB_REF_NAME" Instagram-Mac-Free-App.dmg --title "Instagram Mac Free App ${GITHUB_REF_NAME#v}" --generate-notes
+        env:
+          GH_TOKEN: ${{ github.token }}
